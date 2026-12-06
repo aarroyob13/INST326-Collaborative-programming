@@ -36,3 +36,35 @@ def main():
     print('Higher risk earns more points but costs more health on failure.')
     print(f'You have {ROUND_SECONDS} seconds per answer and {MAX_ROUNDS} rounds.')
     print('The timer is checked when you submit your answer.')
+    count = choose_number('Number of players (1-4): ', 1, 4)
+    players = []
+    for i in range(count):
+        while True:
+            name = input(f'Player {i + 1} name: ').strip()
+            if name and name.casefold() not in [p['name'].casefold() for p in players]:
+                break
+            print('Enter a unique, nonempty name.')
+        players.append({'name': name, 'health': 100, 'score': 0,
+                        'disabled_ids': set(), 'total_time': 0.0})
+    recent = []
+    for round_number in range(1, MAX_ROUNDS + 1):
+        active = [p for p in players if p['health'] > 0 and
+                  find_components(COMPONENTS, p['disabled_ids'], p['health'])]
+        if not active:
+            break
+        print(f'\n--- ROUND {round_number} ---')
+        questions = build_challenge_plan(round_number, recent, len(active))
+        attempts = []
+        selected = {}
+        for player, question in zip(active, questions):
+            name = player['name']
+            print(f"\n{name} | Health: {player['health']} | Score: {player['score']}")
+            available = find_components(COMPONENTS, player['disabled_ids'], player['health'])
+            for i, component in enumerate(available, 1):
+                print(f"{i}. {component['id']} (risk {component['risk']})")
+            component = available[choose_number('Choose component: ', 1, len(available)) - 1]
+            selected[name] = component
+            input('Press Enter when ready...')
+            start = time.monotonic()
+            raw = input(f"{question['left']} {question['operator']} {question['right']} = ")
+            elapsed = time.monotonic() - start
