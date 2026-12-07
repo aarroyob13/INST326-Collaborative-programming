@@ -41,10 +41,26 @@ def main():
     print("                  COUNTDOWN")
     print("=" * 48)
 
-    print("Disable all four components by solving math challenges.")
-    print("Higher risk means more points, but also more damage.")
-    print(f"You have {ROUND_SECONDS} seconds per answer and {MAX_ROUNDS} rounds.")
-    print("The timer is checked when you submit your answer.")
+    print("\nWelcome to Countdown!")
+    print("Your goal is to disable all four components")
+    print("by correctly answering math questions.")
+
+    print("\nHOW TO PLAY")
+    print("- Each player starts with 100 health and 0 points.")
+    print("- Choose a component to disable each round.")
+    print("- Correct answers disable components and earn points.")
+    print("- Incorrect or late answers cause health damage.")
+    print("- Higher risk means more points but more damage.")
+    print("- Some components require others to be disabled first.")
+    print("- Questions become harder after each round.")
+    print(f"- You have {ROUND_SECONDS} seconds to answer each question.")
+    print(f"- The game lasts a maximum of {MAX_ROUNDS} rounds.")
+    print("- Your time is checked when you submit your answer.")
+
+    print("\nThe final rankings are based on completion,")
+    print("score, remaining health, and total answer time.")
+
+    input("\nPress Enter to start the game...")
 
     # Set up players
     count = choose_number("Number of players (1-4): ", 1, 4)
