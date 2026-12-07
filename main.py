@@ -33,6 +33,37 @@ def choose_number(prompt, minimum, maximum):
 
         print(f"Enter a number from {minimum} to {maximum}.")
 
+def display_components(player, available):
+    """Display the current status of each component."""
+
+    available_ids = []
+
+    for component in available:
+        available_ids.append(component["id"])
+
+    print("\nCOMPONENT STATUS")
+    print("-" * 40)
+
+    for component in COMPONENTS:
+        component_id = component["id"]
+
+        if component_id in player["disabled_ids"]:
+            status = "DISABLED"
+
+        elif component_id in available_ids:
+            status = "AVAILABLE"
+
+        else:
+            status = "LOCKED"
+
+        print(f"{component_id}: {status}")
+
+    print("-" * 40)
+
+    completed = len(player["disabled_ids"])
+    total = len(COMPONENTS)
+
+    print(f"Progress: {completed}/{total} components disabled")
 
 def main():
 
@@ -140,11 +171,16 @@ def main():
                 player["health"]
             )
 
+            # Display component progress
+            display_components(player, available)
+
+            print("\nAVAILABLE COMPONENTS")
+
             for j in range(len(available)):
                 component = available[j]
 
                 print(f"{j + 1}. {component['id']} (risk {component['risk']})")
-
+            
             # Allow the player to select a component
             choice = choose_number(
                 "Choose component: ",
