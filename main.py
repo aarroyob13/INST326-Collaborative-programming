@@ -65,6 +65,28 @@ def display_components(player, available):
 
     print(f"Progress: {completed}/{total} components disabled")
 
+def check_player_status(player):
+    """Check if a player has completed the game or cannot continue."""
+
+    if len(player["disabled_ids"]) == len(COMPONENTS):
+        print(f"\nCongratulations {player['name']}!")
+        print("You have successfully disabled all components.")
+
+    elif player["health"] <= 0:
+        print(f"\n{player['name']} has been eliminated.")
+        print("You have run out of health.")
+
+    else:
+        available = find_components(
+            COMPONENTS,
+            player["disabled_ids"],
+            player["health"]
+        )
+
+        if len(available) == 0:
+            print(f"\n{player['name']} can no longer continue.")
+            print("You do not meet the remaining component requirements.")
+
 def main():
 
     # Display the welcome screen
@@ -270,6 +292,9 @@ def main():
             print(f"Correct answer: {attempts[i]['expected']}")
             print(f"Health: {player['health']} | Score: {player['score']}")
             print(f"Disabled: {len(player['disabled_ids'])}/{len(COMPONENTS)}")
+            
+            # Check if the player can continue
+            check_player_status(player)
 
     # Set the completion target for each player
     completion_targets = {}
