@@ -46,4 +46,6 @@ def judge_player_attempts(attempts, round_seconds):
             status = "wrong"
         
         results[player_id] = {"status": status, "timely": timely}
+
+    return results 
         
