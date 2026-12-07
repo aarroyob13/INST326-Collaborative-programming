@@ -1,4 +1,4 @@
-"""Terminal demo connecting the five Countdown algorithms."""
+
 import time
 from challenge_plan import build_challenge_plan
 from components import find_components
@@ -6,13 +6,16 @@ from judge_player_attempts import judge_player_attempts
 from resolveplayereffects import resolve_player_effects
 from calculate_standings import calculate_standings
 
+
 COMPONENTS = [
-    {'id': 'Power', 'requires': [], 'risk': 1, 'min_health': 1},
-    {'id': 'Circuit', 'requires': [], 'risk': 2, 'min_health': 20},
-    {'id': 'Control', 'requires': ['Power'], 'risk': 2, 'min_health': 20},
-    {'id': 'Core', 'requires': ['Circuit', 'Control'], 'risk': 3, 'min_health': 30},
+    {"id": "Power", "requires": [], "risk": 1, "min_health": 1},
+    {"id": "Circuit", "requires": [], "risk": 2, "min_health": 20},
+    {"id": "Control", "requires": ["Power"], "risk": 2, "min_health": 20},
+    {"id": "Core", "requires": ["Circuit", "Control"], "risk": 3, "min_health": 30}
 ]
-RULES = {'success_points': 50, 'failure_damage': 10}
+
+RULES = {"success_points": 50, "failure_damage": 10}
+
 ROUND_SECONDS = 15
 MAX_ROUNDS = 8
 
@@ -21,50 +24,240 @@ def choose_number(prompt, minimum, maximum):
     while True:
         try:
             number = int(input(prompt))
+
             if minimum <= number <= maximum:
                 return number
+
         except ValueError:
             pass
-        print(f'Enter a number from {minimum} to {maximum}.')
+
+        print(f"Enter a number from {minimum} to {maximum}.")
 
 
 def main():
-    print('=' * 48)
-    print('                  COUNTDOWN')
-    print('=' * 48)
-    print('Disable all four components by solving math challenges.')
-    print('Higher risk earns more points but costs more health on failure.')
-    print(f'You have {ROUND_SECONDS} seconds per answer and {MAX_ROUNDS} rounds.')
-    print('The timer is checked when you submit your answer.')
-    count = choose_number('Number of players (1-4): ', 1, 4)
+
+    # Display the welcome screen
+    print("=" * 48)
+    print("                  COUNTDOWN")
+    print("=" * 48)
+
+    print("Disable all four components by solving math challenges.")
+    print("Higher risk means more points, but also more damage.")
+    print(f"You have {ROUND_SECONDS} seconds per answer and {MAX_ROUNDS} rounds.")
+    print("The timer is checked when you submit your answer.")
+
+    # Set up players
+    count = choose_number("Number of players (1-4): ", 1, 4)
+
     players = []
+    names = []
+
     for i in range(count):
         while True:
-            name = input(f'Player {i + 1} name: ').strip()
-            if name and name.casefold() not in [p['name'].casefold() for p in players]:
+            name = input(f"Player {i + 1} name: ").strip()
+
+            if name != "" and name.lower() not in names:
+                names.append(name.lower())
                 break
-            print('Enter a unique, nonempty name.')
-        players.append({'name': name, 'health': 100, 'score': 0,
-                        'disabled_ids': set(), 'total_time': 0.0})
-    recent = []
+
+            print("Enter a unique, nonempty name.")
+
+        player = {
+            "name": name,
+            "health": 100,
+            "score": 0,
+            "disabled_ids": set(),
+            "total_time": 0.0
+        }
+
+        players.append(player)
+
+    recent_questions = []
+
+    # Main gameplay loop
     for round_number in range(1, MAX_ROUNDS + 1):
-        active = [p for p in players if p['health'] > 0 and
-                  find_components(COMPONENTS, p['disabled_ids'], p['health'])]
-        if not active:
+
+        active_players = []
+
+        # Find players who can still play
+        for player in players:
+            if player["health"] > 0:
+
+                available = find_components(
+                    COMPONENTS,
+                    player["disabled_ids"],
+                    player["health"]
+                )
+
+                if len(available) > 0:
+                    active_players.append(player)
+
+        if len(active_players) == 0:
             break
-        print(f'\n--- ROUND {round_number} ---')
-        questions = build_challenge_plan(round_number, recent, len(active))
+
+        print(f"\n--- ROUND {round_number} ---")
+
+        # Generate questions for the current round
+        questions = build_challenge_plan(
+            round_number,
+            recent_questions,
+            len(active_players)
+        )
+
         attempts = []
-        selected = {}
-        for player, question in zip(active, questions):
-            name = player['name']
-            print(f"\n{name} | Health: {player['health']} | Score: {player['score']}")
-            available = find_components(COMPONENTS, player['disabled_ids'], player['health'])
-            for i, component in enumerate(available, 1):
-                print(f"{i}. {component['id']} (risk {component['risk']})")
-            component = available[choose_number('Choose component: ', 1, len(available)) - 1]
-            selected[name] = component
-            input('Press Enter when ready...')
+        selected_components = {}
+
+        # Give each active player a question
+        for i in range(len(active_players)):
+
+            player = active_players[i]
+            question = questions[i]
+            name = player["name"]
+
+            print(f"\nPlayer: {name}")
+            print(f"Health: {player['health']} | Score: {player['score']}")
+
+            # Find available components
+            available = find_components(
+                COMPONENTS,
+                player["disabled_ids"],
+                player["health"]
+            )
+
+            for j in range(len(available)):
+                component = available[j]
+
+                print(f"{j + 1}. {component['id']} (risk {component['risk']})")
+
+            # Allow the player to select a component
+            choice = choose_number(
+                "Choose component: ",
+                1,
+                len(available)
+            )
+
+            component = available[choice - 1]
+            selected_components[name] = component
+
+            # Display the question and measure time
+            input("Press Enter when ready...")
+
             start = time.monotonic()
-            raw = input(f"{question['left']} {question['operator']} {question['right']} = ")
+
+            raw = input(
+                f"{question['left']} {question['operator']} {question['right']} = "
+            )
+
             elapsed = time.monotonic() - start
+
+            try:
+                answer = int(raw)
+
+            except ValueError:
+                answer = None
+
+            # Store the player's attempt
+            attempt = {
+                "player_id": name,
+                "answer": answer,
+                "expected": question["answer"],
+                "elapsed_seconds": elapsed
+            }
+
+            attempts.append(attempt)
+
+            player["total_time"] += elapsed
+
+            recent_questions.append((
+                question["operator"],
+                question["left"],
+                question["right"]
+            ))
+
+        # Judge all player attempts
+        results = judge_player_attempts(
+            attempts,
+            ROUND_SECONDS
+        )
+
+        print("\nRound results:")
+
+        # Apply rewards and penalties
+        for i in range(len(active_players)):
+
+            player = active_players[i]
+            name = player["name"]
+
+            status = results[name]["status"]
+            component = selected_components[name]
+
+            if status == "correct":
+                outcome_status = "success"
+            else:
+                outcome_status = status
+
+            outcome = {
+                "component_id": component["id"],
+                "risk": component["risk"],
+                "status": outcome_status
+            }
+
+            updated = resolve_player_effects(
+                player,
+                [outcome],
+                RULES
+            )
+
+            # Update the player's information
+            player["health"] = updated["health"]
+            player["score"] = updated["score"]
+            player["disabled_ids"] = updated["disabled_ids"]
+
+            # Display round results
+            print(f"\n{name}: {status}")
+            print(f"Correct answer: {attempts[i]['expected']}")
+            print(f"Health: {player['health']} | Score: {player['score']}")
+            print(f"Disabled: {len(player['disabled_ids'])}/{len(COMPONENTS)}")
+
+    # Set the completion target for each player
+    completion_targets = {}
+
+    for player in players:
+        completion_targets[player["name"]] = len(COMPONENTS)
+
+    # Calculate final standings
+    standings = calculate_standings(
+        players,
+        completion_targets
+    )
+
+    print("\n=== FINAL STANDINGS ===")
+
+    winners = []
+
+    # Display final standings
+    for record in standings:
+
+        for player in players:
+
+            if player["name"] == record["name"]:
+
+                print(f"\n#{record['rank']} {record['name']}")
+                print(f"Score: {player['score']} | Health: {player['health']}")
+                print(f"Completed: {record['completed']}")
+                print(f"Time: {player['total_time']:.2f}s")
+
+                break
+
+        if record["rank"] == 1:
+            winners.append(record["name"])
+
+    print("\nWinner(s): " + ", ".join(winners))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+
+    except (KeyboardInterrupt, EOFError):
+        print("\nGame exited.")
