@@ -66,6 +66,7 @@ def display_components(player, available):
     print(f"Progress: {completed}/{total} components disabled")
 
 def check_player_status(player):
+    
     """Check if a player has completed the game or cannot continue."""
 
     if len(player["disabled_ids"]) == len(COMPONENTS):
@@ -86,6 +87,28 @@ def check_player_status(player):
         if len(available) == 0:
             print(f"\n{player['name']} can no longer continue.")
             print("You do not meet the remaining component requirements.")
+            
+def play_again():
+    
+    """
+    
+    Ask the player if they want to play another round.
+    
+    """
+    
+    while True:
+        
+        choice = input("\nWould you like to play again (y/n) ").strip().lower()
+        
+        if choice in ("y", "yes"):
+            
+            return True
+        
+        if choice in ("n", "no"):
+            
+            return False
+        
+        print("PLease enter 'y'/'yes' or 'n'/'no'.")
 
 def main():
 
@@ -334,7 +357,15 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        
+        while True:
+            
+            main()
+            
+            if not play_again():
+                
+                print("\nThanks for playing Countdown!")
+                break
 
     except (KeyboardInterrupt, EOFError):
         print("\nGame exited.")
