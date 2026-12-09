@@ -1,6 +1,6 @@
 def find_components(components, disabled_ids, health):
     """
-    Find components and player's health status based on the given input.
+    Find components based on the given input and player's current health.
     
     Args:
     
@@ -9,7 +9,8 @@ def find_components(components, disabled_ids, health):
     
         disable_id (set[str]): Determine if the ID is disabled or not.
     
-        health(int): The players current health.
+        health(int): The minimum health required for the component to be
+        avaliable to the player.
         
     Returns:
     

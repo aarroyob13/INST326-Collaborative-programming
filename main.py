@@ -8,7 +8,7 @@ from calculate_standings import calculate_standings
 
 
 COMPONENTS = [
-    {"id": "Power", "requires": [], "risk": 1, "min_health": 1},
+    {"id": "Power", "requires": [], "risk": 1, "min_health": 10},
     {"id": "Circuit", "requires": [], "risk": 2, "min_health": 20},
     {"id": "Control", "requires": ["Power"], "risk": 2, "min_health": 20},
     {"id": "Core", "requires": ["Circuit", "Control"], "risk": 3, "min_health": 30}

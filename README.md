@@ -19,7 +19,47 @@ player has disabled all of the components, then by their points, and finaly
 based on how fast the user has completed the math equation compared to their
 opponents.
 
-### Purpose of each file
+### Purpose of each file.
+
+##### Components.py File:
+
+Create component objects used to simulate the players disarming parts of the
+bomb for our game.  Each components object are created into one list:
+
+Component list = [
+    component object({id, requirement, risk, minimum health})
+    {...}
+    {...}
+]
+
+Each components comes with an id, requirement, risk, and minimum health.
+
+The id is used to keep track of each individual component object and whether to
+enable or disable the component.  Id are disabled once the user completes a 
+component during the game.
+
+Requirments are an option for components object.  Commonly used to keep 
+component objects hidden until previous components are completed.
+
+Example: The control components is not avaliable for the player until they 
+complete the power component.
+
+Risk determines how much points or damage the player will receive.  Used in the
+resolveplayereffects.py file.  Higher risk means more damage for incorrect
+answers but great points received.
+
+Minimum health determine which components are avaliable to the player.  If the
+player's health is lower than the minimum, then the player is unable to 
+complete the component.
+
+Example: The final component of Countdown requires a minimum of 30 health.
+If the player's health is less than 30, then they are out of the game.
+
+##### test_components.py
+
+A file used for testing the components.py class.  This include testing how the
+components are sorted, testing the minimum health requirements and the required
+components option.
 
 ### Running Countdown.
 
@@ -35,7 +75,20 @@ This will start the game after hitting enter in the terminal.
 
 ### Playing Countdown
 
+Upon running the main.py file, you will be greeted with instructions on how the
+game works and how to win.
 
+Before the game begins.  The user has the option to insert how many players
+(from 1-4) will be participating in Countdown.
+
+After the amount of players are selected for the game, each player can insert
+their name to keep track of their health, score, and the amount of component
+they have completed.
+
+Once the player has entered their name, each player would take turn disabling
+a component of the bomb and completing a math problem associated with the 
+component.  If the player wants to win Countdown, they must disable all of 
+their components correctly and faster than their opponents.
 
 ### Annotated Bibliography
 

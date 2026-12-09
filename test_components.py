@@ -72,5 +72,29 @@ class TestFindComponents(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["id"], "sensor")
         
+    def test_multiple_dependencies_required(self):
+        """
+        
+        Component unlocks only when ALL required IDs are disabled.
+        
+        """
+        
+        comps = [
+            
+            {"id" : "node_a", "requires" : [], "risk" : 1, "min_health" : 10},
+            {"id" : "node_b", "requires" : [], "risk" : 1, "min_health" : 10},
+            {"id" : "core", "requires" : ["node_a", "node_b"], "risk" : 4, 
+             "min_health" : 10}
+            
+        ]
+        
+        # If only one required ID is disabled, 'core' remains locked.
+        partial = find_components(comps, {"node_a"}, 100)
+        self.assertEqual([c["id"] for c in partial], ["node_b"])
+        
+        # If both required ID is disabled, 'core' is unlocked.
+        complete = find_components(comps, {"node_a", "node_b"}, 100)
+        self.assertEqual([c["id"] for c in complete], ["core"])
+        
 if __name__ == "__main__":
     unittest.main()
