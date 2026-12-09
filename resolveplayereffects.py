@@ -1,3 +1,5 @@
+import re 
+
 def resolve_player_effects(player_state, outcomes, rules):
     """Apply sequential rewards and penalties to a player state.
 
@@ -50,8 +52,13 @@ def resolve_player_effects(player_state, outcomes, rules):
         status = outcome["status"]
         risk = outcome["risk"]
 
+        # It checks if id_component is a non empty string
         if not isinstance(id_component, str) or not id_component:
             raise ValueError("Outcome records are inconsistent.")
+        # It checks that id_component contains a least one character 
+        if not re.search(r".+", id_component):
+            raise ValueError("Outcome records are inconsistent.")
+        # It checks if status is a string and risk is a non negative integer
         if not isinstance(status, str) or not isinstance(risk, int) or isinstance(risk, bool) or risk < 0:
             raise ValueError("Outcome records are inconsistent.")
 
