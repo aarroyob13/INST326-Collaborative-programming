@@ -64,11 +64,8 @@ def resolve_player_effects(player_state, outcomes, rules):
         else:
             raise ValueError("Outcome records are inconsistent.")
     
-    # It keeps health to [0, 100] range
-    if health < 0:
-        health = 0
-    elif health > 100:
-        health = 100
+    # It is a conditional expression that keeps health to [0, 100] range
+    health = 0 if health < 0 else 100 if health > 100 else health
 
     # Return the updated player state
     return {
