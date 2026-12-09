@@ -95,3 +95,6 @@ their components correctly and faster than their opponents.
 
 
 ### Attribution
+
+| __Method/function__ | __Primary author__ | __Techniques demonstrated__ |
+|def find_components(components, disabled_ids, health)| Nathan Londres | Use of a key function (with a lambda expression) with list.sort()|
