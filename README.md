@@ -1,4 +1,6 @@
-# INST326-Collaborative-programming
+### INST326-Collaborative-programming
+
+### Overview
 
 Our game is called Count Down and it is based around a bomb where players must 
 complete the bomb's component to disable the bomb.  The components are based
@@ -12,8 +14,31 @@ complete more components.  Our group is still deciding on more penalties
 for falling to disable a component within the time limit.
 
 A scoreboard will be present keeping track of each players health, total 
-disabled components, and totoal points.  Total points will be based around
-the following: The total amount of disabled components, the amount of health
-the player has remaining, and their ranking.  For example: the player in 
-first place will receive more points compare to the player who was 
-eliminated first.
+disabled components, and total points.  Ranking would first be based on if the 
+player has disabled all of the components, then by their points, and finaly
+based on how fast the user has completed the math equation compared to their
+opponents.
+
+### Purpose of each file
+
+### Running Countdown.
+
+In your computer terminal (For Windows powershell) or VisualStudio Terminal, 
+have your directory be in the folder where all of our python files from our 
+Countdown repository is stored.
+
+Next, you want to type in the following in the terminal:
+
+python main.py
+
+This will start the game after hitting enter in the terminal.
+
+### Playing Countdown
+
+
+
+### Annotated Bibliography
+
+
+
+### Attribution
