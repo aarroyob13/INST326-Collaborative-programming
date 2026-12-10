@@ -98,7 +98,6 @@ their components correctly and faster than their opponents.
 
 | __Method/function__ | __Primary author__ | __Techniques demonstrated__ |
 | :---: | :---: | :---: | 
-| avaliable.sort(key=lambda c: (c["risk"], c["id"])) | Nathan Londres | Use of a key function (with a lambda expression) with list.sort() |
-| def find_components(components, disabled_ids = None, health = 0) | Nathan Londres | Use of optional parameters and/or keyword arguments |
-| health = 0 if health < 0 else 100 if health > 100 else health | Nebyu Gizaw | Used a conditional expression |
-| Import re \n If not re.search(r”.+”, id_componnent) | Nebyu Gizaw | Used regular expression |
+|def find_components(components, disabled_ids, health)| Nathan Londres | Use of a key function (with a lambda expression) with list.sort()|
+|health = 0 if health < 0 else 100 if health > 100 else health| Nebyu Gizaw | Used a conditional expression|
+|Import re  if not re.search(r”.+”, id_component)| Nebyu Gizaw | Used regular expression|
