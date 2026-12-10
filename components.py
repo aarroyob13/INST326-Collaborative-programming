@@ -1,4 +1,4 @@
-def find_components(components, disabled_ids, health):
+def find_components(components, disabled_ids = None, health = 0):
     """
     Find components based on the given input and player's current health.
     
@@ -43,8 +43,11 @@ def find_components(components, disabled_ids, health):
     # IDs.
     
     for comp in components:
+        
         for req_id in comp.get("requires", []):
+            
             if req_id not in valid_ids:
+                
                 raise ValueError(
                     f"Component '{comp['id']}' has an invalid dependency: \
                     '{req_id}'"
