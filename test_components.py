@@ -12,6 +12,7 @@ class TestFindComponents(unittest.TestCase):
     def setUp(self):
         """
         Set up a standard list of components before each test.
+        Author: Nathan Londres
         """
         
         self.sample_components = [
@@ -29,10 +30,9 @@ class TestFindComponents(unittest.TestCase):
         
     def test_standard_filtering_and_sorting(self):
         """
-        
         Returns unlocked items meeting the health requirement before being 
         sorted by risk than ID.
-        
+        Author: Nathan Londres
         """
         
         # 'firewall' is disabled; 'alarm' and 'camera_grid' has no 
@@ -46,9 +46,8 @@ class TestFindComponents(unittest.TestCase):
         
     def test_tie_breaker_sorting_by_id(self):
         """
-        
         Components with equal risk are sorted alphabeticallly by ID.
-        
+        Author: Nathan Londres
         """
         
         comps = [
@@ -63,9 +62,8 @@ class TestFindComponents(unittest.TestCase):
         
     def test_exact_min_health_boundary(self):
         """
-        
         Component is avaliable when player health equals min_health.
-        
+        Author: Nathan Londres
         """
         
         comps = [
@@ -80,9 +78,8 @@ class TestFindComponents(unittest.TestCase):
         
     def test_multiple_dependencies_required(self):
         """
-        
         Component unlocks only when ALL required IDs are disabled.
-        
+        Author: Nathan Londres
         """
         
         comps = [
