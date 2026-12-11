@@ -19,7 +19,49 @@ RULES = {"success_points": 50, "failure_damage": 10}
 ROUND_SECONDS = 15
 MAX_ROUNDS = 8
 
+class Player:
+    """Represent a player in Countdown."""
 
+    def __init__(self, name):
+        self.name = name
+        self.health = 100
+        self.score = 0
+        self.disabled_ids = set()
+        self.total_time = 0.0
+
+    def get_available_components(self):
+        return find_components(
+            COMPONENTS,
+            self.disabled_ids,
+            self.health
+        )
+
+    def can_play(self):
+        if self.health <= 0:
+            return False
+
+        return len(self.get_available_components()) > 0
+
+    def apply_effects(self, outcome):
+        updated = resolve_player_effects(
+            self.to_dict(),
+            [outcome],
+            RULES
+        )
+
+        self.health = updated["health"]
+        self.score = updated["score"]
+        self.disabled_ids = updated["disabled_ids"]
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "health": self.health,
+            "score": self.score,
+            "disabled_ids": self.disabled_ids,
+            "total_time": self.total_time
+        }
+    
 def choose_number(prompt, minimum, maximum):
     while True:
         try:
@@ -47,7 +89,7 @@ def display_components(player, available):
     for component in COMPONENTS:
         component_id = component["id"]
 
-        if component_id in player["disabled_ids"]:
+        if component_id in player.disabled_ids:
             status = "DISABLED"
 
         elif component_id in available_ids:
@@ -60,33 +102,25 @@ def display_components(player, available):
 
     print("-" * 40)
 
-    completed = len(player["disabled_ids"])
+    completed = len(player.disabled_ids)
     total = len(COMPONENTS)
 
     print(f"Progress: {completed}/{total} components disabled")
 
 def check_player_status(player):
-    
     """Check if a player has completed the game or cannot continue."""
 
-    if len(player["disabled_ids"]) == len(COMPONENTS):
-        print(f"\nCongratulations {player['name']}!")
+    if len(player.disabled_ids) == len(COMPONENTS):
+        print(f"\nCongratulations {player.name}!")
         print("You have successfully disabled all components.")
 
-    elif player["health"] <= 0:
-        print(f"\n{player['name']} has been eliminated.")
+    elif player.health <= 0:
+        print(f"\n{player.name} has been eliminated.")
         print("You have run out of health.")
 
-    else:
-        available = find_components(
-            COMPONENTS,
-            player["disabled_ids"],
-            player["health"]
-        )
-
-        if len(available) == 0:
-            print(f"\n{player['name']} can no longer continue.")
-            print("You do not meet the remaining component requirements.")
+    elif not player.can_play():
+        print(f"\n{player.name} can no longer continue.")
+        print("You do not meet the remaining component requirements.")
             
 def play_again():
     
@@ -154,15 +188,7 @@ def main():
 
             print("Enter a unique, nonempty name.")
 
-        player = {
-            "name": name,
-            "health": 100,
-            "score": 0,
-            "disabled_ids": set(),
-            "total_time": 0.0
-        }
-
-        players.append(player)
+        players.append(Player(name))
 
     recent_questions = []
 
@@ -173,16 +199,8 @@ def main():
 
         # Find players who can still play
         for player in players:
-            if player["health"] > 0:
-
-                available = find_components(
-                    COMPONENTS,
-                    player["disabled_ids"],
-                    player["health"]
-                )
-
-                if len(available) > 0:
-                    active_players.append(player)
+            if player.can_play():
+                active_players.append(player)
 
         if len(active_players) == 0:
             break
@@ -204,17 +222,13 @@ def main():
 
             player = active_players[i]
             question = questions[i]
-            name = player["name"]
+            name = player.name
 
             print(f"\nPlayer: {name}")
-            print(f"Health: {player['health']} | Score: {player['score']}")
+            print(f"Health: {player.health} | Score: {player.score}")
 
             # Find available components
-            available = find_components(
-                COMPONENTS,
-                player["disabled_ids"],
-                player["health"]
-            )
+            available = player.get_available_components()
 
             # Display component progress
             display_components(player, available)
@@ -263,7 +277,7 @@ def main():
 
             attempts.append(attempt)
 
-            player["total_time"] += elapsed
+            player.total_time += elapsed
 
             recent_questions.append((
                 question["operator"],
@@ -283,7 +297,7 @@ def main():
         for i in range(len(active_players)):
 
             player = active_players[i]
-            name = player["name"]
+            name = player.name
 
             status = results[name]["status"]
             component = selected_components[name]
@@ -299,22 +313,14 @@ def main():
                 "status": outcome_status
             }
 
-            updated = resolve_player_effects(
-                player,
-                [outcome],
-                RULES
-            )
-
             # Update the player's information
-            player["health"] = updated["health"]
-            player["score"] = updated["score"]
-            player["disabled_ids"] = updated["disabled_ids"]
+            player.apply_effects(outcome)
 
             # Display round results
             print(f"\n{name}: {status}")
             print(f"Correct answer: {attempts[i]['expected']}")
-            print(f"Health: {player['health']} | Score: {player['score']}")
-            print(f"Disabled: {len(player['disabled_ids'])}/{len(COMPONENTS)}")
+            print(f"Health: {player.health} | Score: {player.score}")
+            print(f"Disabled: {len(player.disabled_ids)}/{len(COMPONENTS)}")
             
             # Check if the player can continue
             check_player_status(player)
@@ -323,11 +329,17 @@ def main():
     completion_targets = {}
 
     for player in players:
-        completion_targets[player["name"]] = len(COMPONENTS)
+        completion_targets[player.name] = len(COMPONENTS)
+
+    # Convert Player objects into dictionaries
+    player_data = []
+
+    for player in players:
+        player_data.append(player.to_dict())
 
     # Calculate final standings
     standings = calculate_standings(
-        players,
+        player_data,
         completion_targets
     )
 
@@ -340,12 +352,12 @@ def main():
 
         for player in players:
 
-            if player["name"] == record["name"]:
+            if player.name == record["name"]:
 
                 print(f"\n#{record['rank']} {record['name']}")
-                print(f"Score: {player['score']} | Health: {player['health']}")
+                print(f"Score: {player.score} | Health: {player.health}")
                 print(f"Completed: {record['completed']}")
-                print(f"Time: {player['total_time']:.2f}s")
+                print(f"Time: {player.total_time:.2f}s")
 
                 break
 
