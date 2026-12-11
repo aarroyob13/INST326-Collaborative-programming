@@ -1,37 +1,34 @@
 
 import time
+import json
 from challenge_plan import build_challenge_plan
 from components import find_components
 from judge_player_attempts import judge_player_attempts
 from resolveplayereffects import resolve_player_effects
 from calculate_standings import calculate_standings
 
+def load_config():
+    """Load the game configuration from a JSON file."""
+    with open("config.json", "r") as file:
+        config = json.load(file)
 
-COMPONENTS = [
-    {"id": "Power", "requires": [], "risk": 1, "min_health": 10},
-    {"id": "Circuit", "requires": [], "risk": 2, "min_health": 20},
-    {"id": "Control", "requires": ["Power"], "risk": 2, "min_health": 20},
-    {"id": "Core", "requires": ["Circuit", "Control"], "risk": 3, "min_health": 30}
-]
-
-RULES = {"success_points": 50, "failure_damage": 10}
-
-ROUND_SECONDS = 15
-MAX_ROUNDS = 8
+    return config
 
 class Player:
     """Represent a player in Countdown."""
 
-    def __init__(self, name):
+    def __init__(self, name, components, rules):
         self.name = name
         self.health = 100
         self.score = 0
         self.disabled_ids = set()
         self.total_time = 0.0
+        self.components = components
+        self.rules = rules
 
     def get_available_components(self):
         return find_components(
-            COMPONENTS,
+            self.components,
             self.disabled_ids,
             self.health
         )
@@ -46,7 +43,7 @@ class Player:
         updated = resolve_player_effects(
             self.to_dict(),
             [outcome],
-            RULES
+            self.rules
         )
 
         self.health = updated["health"]
@@ -92,7 +89,7 @@ def display_components(player, available):
 
     print("\nCOMPONENT STATUS")
 
-    for component in COMPONENTS:
+    for component in player.components:
         component_id = component["id"]
 
         if component_id in player.disabled_ids:
@@ -107,14 +104,14 @@ def display_components(player, available):
         print(f"{component_id:10}: {status}")
 
     completed = len(player.disabled_ids)
-    total = len(COMPONENTS)
+    total = len(player.components)
 
     print(f"\nProgress: {completed}/{total} components disabled")
 
 def check_player_status(player):
     """Check if a player has completed the game or cannot continue."""
 
-    if len(player.disabled_ids) == len(COMPONENTS):
+    if len(player.disabled_ids) == len(player.components):
         print(f"\nCongratulations {player.name}!")
         print("You have successfully disabled all components.")
 
@@ -150,11 +147,18 @@ def play_again():
 
 def main():
 
+    # Load game configuration
+    config = load_config()
+    components = config["components"]
+    rules = config["rules"]
+    round_seconds = config["round_seconds"]
+    max_rounds = config["max_rounds"]
+
     # Display the welcome screen
     display_header("COUNTDOWN")
 
     print("\nWelcome to Countdown!")
-    print("Your goal is to disable all four components")
+    print("Your goal is to disable all {len(components)} four components")
     print("by correctly answering math questions.")
 
     print("\nHOW TO PLAY")
@@ -165,8 +169,8 @@ def main():
     print("- Higher risk means more points but more damage.")
     print("- Some components require others to be disabled first.")
     print("- Questions become harder after each round.")
-    print(f"- You have {ROUND_SECONDS} seconds to answer each question.")
-    print(f"- The game lasts a maximum of {MAX_ROUNDS} rounds.")
+    print(f"- You have {round_seconds} seconds to answer each question.")
+    print(f"- The game lasts a maximum of {max_rounds} rounds.")
     print("- Your time is checked when you submit your answer.")
 
     print("\nThe final rankings are based on completion,")
@@ -190,12 +194,12 @@ def main():
 
             print("Enter a unique, nonempty name.")
 
-        players.append(Player(name))
+        players.append(Player(name, components, rules))
 
     recent_questions = []
 
     # Main gameplay loop
-    for round_number in range(1, MAX_ROUNDS + 1):
+    for round_number in range(1, max_rounds + 1):
 
         active_players = []
 
@@ -294,7 +298,7 @@ def main():
         # Judge all player attempts
         results = judge_player_attempts(
             attempts,
-            ROUND_SECONDS
+            round_seconds
         )
 
         display_header(f"ROUND {round_number} RESULTS")
@@ -356,7 +360,7 @@ def main():
 
             print(f"\nHealth:   {player.health}/100")
             print(f"Score:    {player.score}")
-            print(f"Progress: {len(player.disabled_ids)}/{len(COMPONENTS)}")
+            print(f"Progress: {len(player.disabled_ids)}/{len(components)}")
 
             # Check if the player can continue
             check_player_status(player)
@@ -365,7 +369,7 @@ def main():
     completion_targets = {}
 
     for player in players:
-        completion_targets[player.name] = len(COMPONENTS)
+        completion_targets[player.name] = len(components)
 
     # Convert Player objects into dictionaries
     player_data = []
