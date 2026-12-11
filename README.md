@@ -56,10 +56,6 @@ For example, the Control component is not available until the player disables th
 
 Available components are sorted by risk and then alphabetically by their ID.
 
-#### resolveplayereffects.py
-
-It updates each player's health, score, and siabled ideas depending on a series of rounds and challenges. It adds points when the player succefully completes the challenge and subtracts health if the player fails to complete the equation within the specififc time period and if the player gets the wrong answer. It also keeps health between 0 and 100.
-
 #### judge_player_attempts.py
 
 This file evaluates each player's answer independently. It determines whether the answer is correct, incorrect, invalid, or submitted after the time limit.
