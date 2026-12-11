@@ -194,6 +194,8 @@ The overall game was also manually tested to verify multiplayer functionality, c
 
 ### Attribution
 
+| __Method/function__ | __Primary author__ | __Techniques demonstrated__ |
+| :...: | :...: | :...: |
 | build_challenge_plan() | Angel Arroyo Buitrago | Sequence unpacking |
 | main() | Angel Arroyo Buitrago | F-strings containing expressions |
 | find_components() | Nathan Londres | Optional parameters and/or keyword arguments; use of a key function with list.sort() |
