@@ -61,6 +61,13 @@ class Player:
             "disabled_ids": self.disabled_ids,
             "total_time": self.total_time
         }
+
+def display_header(title):
+    """Display a centered section header."""
+
+    print("\n" + "=" * 48)
+    print(title.center(48))
+    print("=" * 48)
     
 def choose_number(prompt, minimum, maximum):
     while True:
@@ -84,7 +91,6 @@ def display_components(player, available):
         available_ids.append(component["id"])
 
     print("\nCOMPONENT STATUS")
-    print("-" * 40)
 
     for component in COMPONENTS:
         component_id = component["id"]
@@ -98,14 +104,12 @@ def display_components(player, available):
         else:
             status = "LOCKED"
 
-        print(f"{component_id}: {status}")
-
-    print("-" * 40)
+        print(f"{component_id:10}: {status}")
 
     completed = len(player.disabled_ids)
     total = len(COMPONENTS)
 
-    print(f"Progress: {completed}/{total} components disabled")
+    print(f"\nProgress: {completed}/{total} components disabled")
 
 def check_player_status(player):
     """Check if a player has completed the game or cannot continue."""
@@ -142,14 +146,12 @@ def play_again():
             
             return False
         
-        print("PLease enter 'y'/'yes' or 'n'/'no'.")
+        print("Please enter 'y'/'yes' or 'n'/'no'.")
 
 def main():
 
     # Display the welcome screen
-    print("=" * 48)
-    print("                  COUNTDOWN")
-    print("=" * 48)
+    display_header("COUNTDOWN")
 
     print("\nWelcome to Countdown!")
     print("Your goal is to disable all four components")
@@ -205,7 +207,7 @@ def main():
         if len(active_players) == 0:
             break
 
-        print(f"\n--- ROUND {round_number} ---")
+        display_header(f"ROUND {round_number}")
 
         # Generate questions for the current round
         questions = build_challenge_plan(
@@ -224,8 +226,12 @@ def main():
             question = questions[i]
             name = player.name
 
-            print(f"\nPlayer: {name}")
-            print(f"Health: {player.health} | Score: {player.score}")
+            print("\n" + "-" * 48)
+            print(f"PLAYER: {name}")
+            print("-" * 48)
+
+            print(f"\nHealth: {player.health}/100")
+            print(f"Score:  {player.score}")
 
             # Find available components
             available = player.get_available_components()
@@ -242,7 +248,7 @@ def main():
             
             # Allow the player to select a component
             choice = choose_number(
-                "Choose component: ",
+                "\nChoose component: ",
                 1,
                 len(available)
             )
@@ -256,7 +262,7 @@ def main():
             start = time.monotonic()
 
             raw = input(
-                f"{question['left']} {question['operator']} {question['right']} = "
+                f"\nQUESTION: {question['left']} {question['operator']} {question['right']} = "
             )
 
             elapsed = time.monotonic() - start
@@ -291,7 +297,7 @@ def main():
             ROUND_SECONDS
         )
 
-        print("\nRound results:")
+        display_header(f"ROUND {round_number} RESULTS")
 
         # Apply rewards and penalties
         for i in range(len(active_players)):
@@ -313,15 +319,45 @@ def main():
                 "status": outcome_status
             }
 
+            # Store previous health and score
+            previous_health = player.health
+            previous_score = player.score
+
             # Update the player's information
             player.apply_effects(outcome)
 
+            # Calculate rewards and penalties
+            points_earned = player.score - previous_score
+            health_lost = previous_health - player.health
+
             # Display round results
-            print(f"\n{name}: {status}")
-            print(f"Correct answer: {attempts[i]['expected']}")
-            print(f"Health: {player.health} | Score: {player.score}")
-            print(f"Disabled: {len(player.disabled_ids)}/{len(COMPONENTS)}")
-            
+            print("\n" + "-" * 48)
+            print(f"RESULTS FOR {name}")
+            print("-" * 48)
+
+            print(f"\nComponent: {component['id']}")
+
+            if status == "correct":
+                print("[SUCCESS] Component disabled!")
+
+            elif status == "timed_out":
+                print("[TIMEOUT] Time expired!")
+
+            elif status == "no answer":
+                print("[FAILED] No valid answer submitted.")
+
+            else:
+                print("[FAILED] Incorrect answer!")
+
+            print(f"\nCorrect answer: {attempts[i]['expected']}")
+            print(f"Time taken:     {attempts[i]['elapsed_seconds']:.2f}s")
+            print(f"Points earned:  +{points_earned}")
+            print(f"Health lost:    {health_lost}")
+
+            print(f"\nHealth:   {player.health}/100")
+            print(f"Score:    {player.score}")
+            print(f"Progress: {len(player.disabled_ids)}/{len(COMPONENTS)}")
+
             # Check if the player can continue
             check_player_status(player)
 
@@ -343,7 +379,7 @@ def main():
         completion_targets
     )
 
-    print("\n=== FINAL STANDINGS ===")
+    display_header("FINAL STANDINGS")
 
     winners = []
 
