@@ -21,6 +21,9 @@ def find_components(components, disabled_ids = None, health = 0):
     
         ValueError: If component IDs or dependencies are invalid.
     
+    Author: Nathan Londres
+    Techniques: Optional parameters, key functions for sorting.
+    
     """
     
     # Validate the component IDs (Make sure that the component ID has non-empty

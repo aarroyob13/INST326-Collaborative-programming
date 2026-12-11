@@ -3,10 +3,10 @@ def judge_player_attempts(attempts, round_seconds):
     
     Args:
         attempts (list[dict]): One record per player containing 'player_id' (str),
-            'answer' (int or None), 'expected' (int), and 'elapsed seconds' (float).
+            'answer' (int or None), 'expected' (int), and 'elapsed_seconds' (float).
         round_seconds (float): max allowed seconds per attempt.
         
-    Return:
+    Returns:
         dict[str, dict]: Results keyed by Player ID; each result includes 
         'status' (str) and 'timely' (bool). A late attempt only affects the
         corresponding player. 
@@ -14,6 +14,7 @@ def judge_player_attempts(attempts, round_seconds):
     Raises: 
         ValueError: If times are negative or player IDs repeat
     
+    Author: Ayodeji (Pamela) Awobajo
     """
     
     if round_seconds < 0:

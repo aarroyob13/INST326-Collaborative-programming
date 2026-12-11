@@ -15,6 +15,8 @@ def calculate_standings(players, completion_targets):
 
     Raises:
         ValueError: If names repeat or required fields are absent.
+        
+     Author: Chigozie Uwandu
     """
     required_fields = ["name", "score", "health", "disabled_ids", "total_time"]
     checked_names = set()

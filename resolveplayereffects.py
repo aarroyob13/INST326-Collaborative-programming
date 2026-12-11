@@ -16,6 +16,9 @@ def resolve_player_effects(player_state, outcomes, rules):
 
     Raises:
         ValueError: If state or outcome records are inconsistent.
+        
+    Author: Nebyu Gizaw
+    Techniques: Conditional expressions, regular expressions.
     """
     # It validate input types
     if not isinstance(player_state, dict) or not isinstance(outcomes, list) or not isinstance(rules, dict):

@@ -8,16 +8,36 @@ from resolveplayereffects import resolve_player_effects
 from calculate_standings import calculate_standings
 
 def load_config():
-    """Load the game configuration from a JSON file."""
+    """
+    Load the game configuration from a JSON file.
+    Returns:
+        dict: Component definitions, game rules, round time limit, and maximum number of rounds.
+
+    Author: Angel Arroyo Buitrago
+    """
     with open("config.json", "r") as file:
         config = json.load(file)
 
     return config
 
 class Player:
-    """Represent a player in Countdown."""
+    """
+    Represent a player and manage their state throughout Countdown.
+    Tracks the player's health, score, disabled components,total response time, and ability to continue playing.
+
+    Author: Angel Arroyo Buitrago
+    """
 
     def __init__(self, name, components, rules):
+        """
+        Initialize a player with their starting game state.
+        Args:
+            name (str): The player's name.
+            components (list[dict]): Components in the game.
+            rules (dict): Scoring and damage rules.
+
+        Author: Angel Arroyo Buitrago
+        """
         self.name = name
         self.health = 100
         self.score = 0
@@ -27,6 +47,14 @@ class Player:
         self.rules = rules
 
     def get_available_components(self):
+        """
+        Find components the player is currently eligible to disable.
+
+        Returns:
+            list[dict]: Available components based on the player's health and previously disabled components.
+
+        Author: Angel Arroyo Buitrago
+        """
         return find_components(
             self.components,
             self.disabled_ids,
@@ -34,12 +62,28 @@ class Player:
         )
 
     def can_play(self):
+        """
+        Determine whether the player can continue playing.
+
+        Returns:
+            bool: True if the player has remaining health and available components, otherwise False.
+
+        Author: Angel Arroyo Buitrago
+        """
         if self.health <= 0:
             return False
 
         return len(self.get_available_components()) > 0
 
     def apply_effects(self, outcome):
+        """
+        Update the player's state based on their attempt.
+
+        Args:
+            outcome (dict): The result of the player's attempt.
+        
+        Author: Angel Arroyo Buitrago
+        """
         updated = resolve_player_effects(
             self.to_dict(),
             [outcome],
@@ -51,6 +95,13 @@ class Player:
         self.disabled_ids = updated["disabled_ids"]
 
     def to_dict(self):
+        """Convert the player's current state into a dictionary.
+
+        Returns:
+            dict: The player's name, health, score, disabled components, and total response time.
+        
+        Author: Angel Arroyo Buitrago
+        """
         return {
             "name": self.name,
             "health": self.health,
@@ -60,13 +111,32 @@ class Player:
         }
 
 def display_header(title):
-    """Display a centered section header."""
+    """
+    Display a centered section header.
+    Args:
+        title (str): The title to display.
+    Author: Angel Arroyo Buitrago
+    """
 
     print("\n" + "=" * 48)
     print(title.center(48))
     print("=" * 48)
     
 def choose_number(prompt, minimum, maximum):
+    """
+    Ask the user for a number within the allowed range.
+
+    Continue asking until the user enters a valid integer.
+
+    Args:
+        prompt (str): The message displayed to the user.
+        minimum (int): The smallest allowed number.
+        maximum (int): The largest allowed number.
+
+    Returns:
+        int: The valid number entered by the user.
+    Author: Angel Arroyo Buitrago
+    """
     while True:
         try:
             number = int(input(prompt))
@@ -80,7 +150,15 @@ def choose_number(prompt, minimum, maximum):
         print(f"Enter a number from {minimum} to {maximum}.")
 
 def display_components(player, available):
-    """Display the current status of each component."""
+    """
+    Display the current status of each component.
+    Show whether each component is available, locked, or disabled, along with the player's overall progress.
+
+    Args:
+        player (Player): The current player.
+        available (list[dict]): Components available to the player.
+    Author: Angel Arroyo Buitrago
+    """
 
     available_ids = []
 
@@ -109,7 +187,12 @@ def display_components(player, available):
     print(f"\nProgress: {completed}/{total} components disabled")
 
 def check_player_status(player):
-    """Check if a player has completed the game or cannot continue."""
+    """
+    Check if a player has completed the game or cannot continue.
+    Args:
+        player (Player): The player whose status is being checked.
+    Author: Angel Arroyo Buitrago
+    """
 
     if len(player.disabled_ids) == len(player.components):
         print(f"\nCongratulations {player.name}!")
@@ -124,11 +207,12 @@ def check_player_status(player):
         print("You do not meet the remaining component requirements.")
             
 def play_again():
-    
     """
-    
     Ask the player if they want to play another round.
-    
+    Returns:
+        bool: True if the user wants to play again,
+            otherwise False.
+    Author: Nathan Londres
     """
     
     while True:
@@ -146,7 +230,11 @@ def play_again():
         print("Please enter 'y'/'yes' or 'n'/'no'.")
 
 def main():
-
+    """
+    Run the Countdown game.
+    Load the game configuration, create players, generate math questions, collect player attempts, evaluate answers, update player states, and display the final standings.
+    Author: Angel Arroyo Buitrago
+    """
     # Load game configuration
     config = load_config()
     components = config["components"]

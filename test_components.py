@@ -3,6 +3,11 @@ import unittest
 from components import find_components
 
 class TestFindComponents(unittest.TestCase):
+    """
+    Test component filtering, sorting, health requirements,
+    and component dependencies.
+    Author: Nathan Londres
+    """
     
     def setUp(self):
         """
