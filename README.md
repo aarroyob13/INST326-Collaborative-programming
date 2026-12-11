@@ -41,15 +41,7 @@ The algorithm generates addition, subtraction, and multiplication questions whil
 
 Previously used questions are reused when there are not enough fresh questions available.
 
-<<<<<<< HEAD
 #### components.py
-=======
-
-##### resolveplayereffects.py
-
-It updates each player's health, score, and siabled ideas depending on a series of rounds and challenges. It adds points when the player succefully completes the challenge and subtracts health if the player fails to complete the equation within the specififc time period and if the player gets the wrong answer. It also keeps health between 0 and 100.
-### Running Countdown.
->>>>>>> c94e3e9 (updated readme file)
 
 This file determines which components are available to each player based on their current health, previously disabled components, and component requirements.
 
@@ -63,6 +55,10 @@ Each component contains four attributes:
 For example, the Control component is not available until the player disables the Power component.
 
 Available components are sorted by risk and then alphabetically by their ID.
+
+#### resolveplayereffects.py
+
+It updates each player's health, score, and siabled ideas depending on a series of rounds and challenges. It adds points when the player succefully completes the challenge and subtracts health if the player fails to complete the equation within the specififc time period and if the player gets the wrong answer. It also keeps health between 0 and 100.
 
 #### judge_player_attempts.py
 
