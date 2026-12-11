@@ -100,7 +100,7 @@ Countdown requires Python 3 and uses Python's standard library. No additional pa
 
 Open a terminal and navigate to the directory containing the Countdown repository. Make sure config.json is located in the same directory as main.py.
 
-Run the following command:
+Run the following command (This is for Mac software only.  If you are running Window, enter python and don't include the three):
 
 ```bash
 python3 main.py
