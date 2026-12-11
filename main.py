@@ -232,7 +232,7 @@ def main():
     """
     Run the Countdown game.
     Load the game configuration, create players, generate math questions, collect player attempts, evaluate answers, update player states, and display the final standings.
-    Author: Angel Arroyo 
+    Author: Angel Arroyo Buitrago
     Techniques: F-strings containing expressions.
     """
     # Load game configuration
