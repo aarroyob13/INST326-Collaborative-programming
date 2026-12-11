@@ -42,6 +42,7 @@ class TestFindComponents(unittest.TestCase):
         
         result = find_components(self.sample_components, {"firewall"}, 60)
         result_ids = [comp["id"] for comp in result]
+        self.assertEqual(result_ids, ["camera_grid", "alarm", "mainframe"])
         
     def test_tie_breaker_sorting_by_id(self):
         """

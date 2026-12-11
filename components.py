@@ -25,7 +25,8 @@ def find_components(components, disabled_ids = None, health = 0):
     Techniques: Optional parameters, key functions for sorting.
     
     """
-    
+    if disabled_ids is None:
+        disabled_ids = set()
     # Validate the component IDs (Make sure that the component ID has non-empty
     # strings and no duplicates)
     

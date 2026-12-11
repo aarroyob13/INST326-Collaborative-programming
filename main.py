@@ -1,4 +1,3 @@
-
 import time
 import json
 from challenge_plan import build_challenge_plan
@@ -233,7 +232,8 @@ def main():
     """
     Run the Countdown game.
     Load the game configuration, create players, generate math questions, collect player attempts, evaluate answers, update player states, and display the final standings.
-    Author: Angel Arroyo Buitrago
+    Author: Angel Arroyo 
+    Techniques: F-strings containing expressions.
     """
     # Load game configuration
     config = load_config()
@@ -246,7 +246,7 @@ def main():
     display_header("COUNTDOWN")
 
     print("\nWelcome to Countdown!")
-    print("Your goal is to disable all {len(components)} four components")
+    print(f"Your goal is to disable all {len(components)} four components")
     print("by correctly answering math questions.")
 
     print("\nHOW TO PLAY")
