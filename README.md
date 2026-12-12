@@ -196,7 +196,7 @@ The overall game was also manually tested to verify multiplayer functionality, c
 
 ### Annotated Bibliography
 
-Game code was made from scratch 
+Game code was made from scratch .
 
 ### Attribution
 
