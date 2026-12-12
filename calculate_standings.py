@@ -24,9 +24,9 @@ def calculate_standings(players, completion_targets):
 
     #Checks the input to see if any field is misisng/repeating
     for player in players:
-        for field in required_fields:
-            if field not in player:
-                raise ValueError(field + "is missing from Player record")
+        missing = [field for field in required_fields if field not in player]
+        if missing:
+            raise ValueError(", ".join(missing) + "is missing from Player record")
 
 
         name = player["name"]
@@ -34,11 +34,13 @@ def calculate_standings(players, completion_targets):
             raise ValueError(name + " is duplicated in the player list")
         checked_names.add(name)
 
+    unknown_names = checked_names - set(completion_targets)
+    if unknown_names:
+        raise ValueError(", ".join(sorted(unknown_names)) + "is not in completion target")
 
-        if name not in completion_targets:
-            raise ValueError(name + "is not in completion target")
-
-        #Sorts the the players by the completion, score, and health, and time
+    #Sorts the the players by the completion, score, and health, and time
+    for player in players:
+        name = player["name"]
         completed = len(player["disabled_ids"]) >= completion_targets[name]
 
 
