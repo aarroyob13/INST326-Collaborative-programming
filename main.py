@@ -4,6 +4,7 @@ from challenge_plan import build_challenge_plan
 from components import find_components
 from judge_player_attempts import judge_player_attempts
 from resolveplayereffects import resolve_player_effects
+from generate_player_performance_report import generate_player_performance_report
 from calculate_standings import calculate_standings
 
 def load_config():

@@ -200,5 +200,6 @@ The overall game was also manually tested to verify multiplayer functionality, c
 | main() | Angel Arroyo Buitrago | F-strings containing expressions |
 | find_components() | Nathan Londres | Optional parameters and/or keyword arguments; use of a key function with list.sort() |
 | resolve_player_effects() | Nebyu Gizaw | Conditional expressions; regular expressions |
-| judge_player_attempts() | Ayodeji (Pamela) Awobajo | To be confirmed by author |
+| judge_player_attempts() | Pamela Awobajo | Conditional statements & Validations |
+| generate_performance_report() | Pamela Awobajo | Conditional expressions & min() and max() key functions |
 | calculate_standings() | Chigozie Uwandu | To be confirmed by author |
