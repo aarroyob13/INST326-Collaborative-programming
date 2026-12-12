@@ -17,7 +17,7 @@ A scoreboard keeps track of each player's health, disabled components, total poi
 
 - Angel Arroyo Buitrago
 - Nathan Londres
-- Ayodeji (Pamela) Awobajo
+- Pamela Awobajo
 - Nebyu Gizaw
 - Chigozie Uwandu
 
@@ -60,7 +60,7 @@ Available components are sorted by risk and then alphabetically by their ID.
 
 In this file it evaluates each player's answer independently. It determines whether the answer is correct, incorrect, invalid, or submitted after the time limit.
 
-The results are returned to the main program, where rewards and penalties such as points are applied to each player.
+The results are returned to the main program, where rewards and penalties are applied to each player.
 
 #### resolveplayereffects.py
 
@@ -188,9 +188,11 @@ This was to mainly reinforce and find a way to format the information displayed 
 ### Attribution
 
 | __Method/function__ | __Primary author__ | __Techniques demonstrated__ |
+| :---: | :---: | :---: |
 | build_challenge_plan() | Angel Arroyo Buitrago | Sequence unpacking |
 | main() | Angel Arroyo Buitrago | F-strings containing expressions |
 | find_components() | Nathan Londres | Optional parameters and/or keyword arguments; use of a key function with list.sort() |
 | resolve_player_effects() | Nebyu Gizaw | Conditional expressions; regular expressions |
-| judge_player_attempts() | Ayodeji (Pamela) Awobajo | To be confirmed by author |
+| judge_player_attempts() | Pamela Awobajo | Conditional statements & Validations |
+| generate_performance_report() | Pamela Awobajo | Conditional expressions & min() and max() key functions |
 | calculate_standings() | Chigozie Uwandu | To be confirmed by author |
