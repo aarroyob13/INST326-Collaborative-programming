@@ -17,7 +17,7 @@ A scoreboard keeps track of each player's health, disabled components, total poi
 
 - Angel Arroyo Buitrago
 - Nathan Londres
-- Ayodeji (Pamela) Awobajo
+- Pamela Awobajo
 - Nebyu Gizaw
 - Chigozie Uwandu
 
@@ -61,6 +61,12 @@ Available components are sorted by risk and then alphabetically by their ID.
 This file evaluates each player's answer independently. It determines whether the answer is correct, incorrect, invalid, or submitted after the time limit.
 
 The results are returned to the main program, where rewards and penalties are applied to each player.
+
+#### generate_player_performance_report
+
+This file evaluates each player's performance across multiple rounds. It calculates accuracy, counts correct, incorrect, and timed-out answers, and determines average response time and overall performance rating.
+
+The results are returned to the main program, where players can review their performance and identify their strongest and weakest rounds.
 
 #### resolveplayereffects.py
 
