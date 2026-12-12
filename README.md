@@ -190,12 +190,11 @@ The overall game was also manually tested to verify multiplayer functionality, c
 
 ### Annotated Bibliography
 
-*To be completed with the external sources and assistance actually used by each team member during development.*
+Game code was made from scratch 
 
 ### Attribution
 
 | __Method/function__ | __Primary author__ | __Techniques demonstrated__ |
-| :---: | :---: | :---: | 
 | build_challenge_plan() | Angel Arroyo Buitrago | Sequence unpacking |
 | main() | Angel Arroyo Buitrago | F-strings containing expressions |
 | find_components() | Nathan Londres | Optional parameters and/or keyword arguments; use of a key function with list.sort() |
