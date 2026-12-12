@@ -5,6 +5,9 @@ def _question_key(operator, left, right):
 
     Keep the original order for subtraction so 5 - 3 and 3 - 5
     count as different questions.
+
+    Author: Angel Arroyo Buitrago
+
     """
     
     if operator in ("+", "*") and left > right:
@@ -29,6 +32,9 @@ def build_challenge_plan(round_number, recent_questions, count):
 
     Raises:
         ValueError: If the round number or question count is less than 1.
+
+    Author: Angel Arroyo Buitrago
+    Techniques: Sequence unpacking.
     """
 
 

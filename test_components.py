@@ -3,10 +3,16 @@ import unittest
 from components import find_components
 
 class TestFindComponents(unittest.TestCase):
+    """
+    Test component filtering, sorting, health requirements,
+    and component dependencies.
+    Author: Nathan Londres
+    """
     
     def setUp(self):
         """
         Set up a standard list of components before each test.
+        Author: Nathan Londres
         """
         
         self.sample_components = [
@@ -24,10 +30,9 @@ class TestFindComponents(unittest.TestCase):
         
     def test_standard_filtering_and_sorting(self):
         """
-        
         Returns unlocked items meeting the health requirement before being 
         sorted by risk than ID.
-        
+        Author: Nathan Londres
         """
         
         # 'firewall' is disabled; 'alarm' and 'camera_grid' has no 
@@ -37,12 +42,12 @@ class TestFindComponents(unittest.TestCase):
         
         result = find_components(self.sample_components, {"firewall"}, 60)
         result_ids = [comp["id"] for comp in result]
+        self.assertEqual(result_ids, ["camera_grid", "alarm", "mainframe"])
         
     def test_tie_breaker_sorting_by_id(self):
         """
-        
         Components with equal risk are sorted alphabeticallly by ID.
-        
+        Author: Nathan Londres
         """
         
         comps = [
@@ -57,9 +62,8 @@ class TestFindComponents(unittest.TestCase):
         
     def test_exact_min_health_boundary(self):
         """
-        
         Component is avaliable when player health equals min_health.
-        
+        Author: Nathan Londres
         """
         
         comps = [
@@ -71,6 +75,29 @@ class TestFindComponents(unittest.TestCase):
         result = find_components(comps, set(), 50)
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["id"], "sensor")
+        
+    def test_multiple_dependencies_required(self):
+        """
+        Component unlocks only when ALL required IDs are disabled.
+        Author: Nathan Londres
+        """
+        
+        comps = [
+            
+            {"id" : "node_a", "requires" : [], "risk" : 1, "min_health" : 10},
+            {"id" : "node_b", "requires" : [], "risk" : 1, "min_health" : 10},
+            {"id" : "core", "requires" : ["node_a", "node_b"], "risk" : 4, 
+             "min_health" : 10}
+            
+        ]
+        
+        # If only one required ID is disabled, 'core' remains locked.
+        partial = find_components(comps, {"node_a"}, 100)
+        self.assertEqual([c["id"] for c in partial], ["node_b"])
+        
+        # If both required ID is disabled, 'core' is unlocked.
+        complete = find_components(comps, {"node_a", "node_b"}, 100)
+        self.assertEqual([c["id"] for c in complete], ["core"])
         
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
-def find_components(components, disabled_ids, health):
+def find_components(components, disabled_ids = None, health = 0):
     """
-    Find components and player's health status based on the given input.
+    Find components based on the given input and player's current health.
     
     Args:
     
@@ -9,7 +9,8 @@ def find_components(components, disabled_ids, health):
     
         disable_id (set[str]): Determine if the ID is disabled or not.
     
-        health(int): The players current health.
+        health(int): The minimum health required for the component to be
+        avaliable to the player.
         
     Returns:
     
@@ -20,8 +21,12 @@ def find_components(components, disabled_ids, health):
     
         ValueError: If component IDs or dependencies are invalid.
     
-    """
+    Author: Nathan Londres
+    Techniques: Optional parameters, key functions for sorting.
     
+    """
+    if disabled_ids is None:
+        disabled_ids = set()
     # Validate the component IDs (Make sure that the component ID has non-empty
     # strings and no duplicates)
     
@@ -42,8 +47,11 @@ def find_components(components, disabled_ids, health):
     # IDs.
     
     for comp in components:
+        
         for req_id in comp.get("requires", []):
+            
             if req_id not in valid_ids:
+                
                 raise ValueError(
                     f"Component '{comp['id']}' has an invalid dependency: \
                     '{req_id}'"
