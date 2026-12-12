@@ -195,4 +195,4 @@ This was to mainly reinforce and find a way to format the information displayed 
 | resolve_player_effects() | Nebyu Gizaw | Conditional expressions; regular expressions |
 | judge_player_attempts() | Pamela Awobajo | Conditional statements & Validations |
 | generate_performance_report() | Pamela Awobajo | Conditional expressions & min() and max() key functions |
-| calculate_standings() | Chigozie Uwandu | To be confirmed by author |
+| calculate_standings() | Chigozie Uwandu | Set Operation and Comprehension |
