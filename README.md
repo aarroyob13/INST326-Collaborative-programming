@@ -25,11 +25,11 @@ A scoreboard keeps track of each player's health, disabled components, total poi
 
 #### main.py
 
-This file serves as the main file for Countdown. It brings together the individual algorithms developed by our team and manages the overall gameplay.
+This file serves as the main file for our program. It brings together the individual algorithms we developed as team and manages the overall gameplay.
 
 The file handles player initialization, round progression, user input, component selection, question timing, round results, and final standings.
 
-It also contains the Player class, which represents each individual player and manages their health, score, disabled components, and total answer time. The class contains methods that determine whether a player can continue and apply rewards and penalties to their current state.
+It also contains the Player class, which represents each individual player and manages their health, score, disabled components, and total answer time. The class contains methods that determine whether a player can continue.
 
 The file also loads the game configuration from config.json.
 
@@ -37,9 +37,9 @@ The file also loads the game configuration from config.json.
 
 This file generates the math equations that players receive throughout the game. The difficulty increases based on the current round number.
 
-The algorithm generates addition, subtraction, and multiplication questions while prioritizing questions that have not already been used. Addition and multiplication questions with reversed operands are treated as the same question to reduce repetition.
+The used algorithm generates addition, subtraction, and multiplication questions while prioritizing questions that have not already been used, in order to allow our users to have a fun/pick their brains a little. Additionally, addition and multiplication questions with reversed operands are treated as the same question to reduce repetition.
 
-Previously used questions are reused when there are not enough fresh questions available.
+Also previously used questions are reused when there are not enough fresh questions available.
 
 #### components.py
 
@@ -58,13 +58,13 @@ Available components are sorted by risk and then alphabetically by their ID.
 
 #### judge_player_attempts.py
 
-This file evaluates each player's answer independently. It determines whether the answer is correct, incorrect, invalid, or submitted after the time limit.
+In this file it evaluates each player's answer independently. It determines whether the answer is correct, incorrect, invalid, or submitted after the time limit.
 
-The results are returned to the main program, where rewards and penalties are applied to each player.
+The results are returned to the main program, where rewards and penalties such as points are applied to each player.
 
 #### resolveplayereffects.py
 
-This file determines how a player's health, score, and disabled components change based on the outcome of their attempt.
+It determines how a player's health, score, and disabled components change based on the outcome of their attempt.
 
 A successful attempt awards points and disables the selected component. An unsuccessful attempt reduces the player's health based on the component's risk.
 
@@ -72,47 +72,47 @@ The algorithm also ensures that player health remains between 0 and 100.
 
 #### calculate_standings.py
 
-This file calculates the final rankings of all players.
+It calculates the final rankings of all players.
 
 Players are ranked based on completion of all components, total score, remaining health, and total answer time. Players with identical results share the same rank.
 
 #### config.json
 
-This file contains the game configuration, including component definitions, component requirements, risk levels, minimum health requirements, scoring rules, health penalties, the time limit, and the maximum number of rounds.
+Config.json is the file that contains the game configuration, including component definitions, component requirements, risk levels, minimum health requirements, scoring rules, health penalties, the time limit, and the maximum number of rounds.
 
-Separating the configuration from the Python code allows game settings to be modified without changing the overall gameplay logic.
+Being able to separate the configuration from the Python code allows game settings to be modified without changing the overall gameplay logic.
 
 #### test_components.py
 
-This file contains unit tests for the component selection algorithm. The tests cover component filtering, sorting, minimum health requirements, and component dependencies.
+This tests for the component selection algorithm. The tests cover component filtering, sorting, minimum health requirements, and component dependencies.
 
 #### .gitignore
 
-This file prevents unnecessary files, such as Python cache files, virtual environments, and operating system files, from being tracked in the repository.
+This prevents unnecessary files, like as Python cache files, virtual environments, and operating system files, from being tracked in the repository.
 
 #### README.md
 
-This file contains the project documentation, including the purpose of each file, gameplay instructions, bibliography, and individual contributions.
+This is the bread and butter to our project documentation, as here we are including the purpose of each file, gameplay instructions, bibliography, and individual contributions.
 
 ### Running Countdown
 
-Countdown requires Python 3 and uses Python's standard library. No additional packages are required.
+Countdown requires Python 3 and uses Python's standard library. No additional packages need to be downloaded/equired.
 
-Open a terminal and navigate to the directory containing the Countdown repository. Make sure config.json is located in the same directory as main.py.
+Start by opening a terminal and navigate to the directory containing the Countdown repository. Make sure config.json is located in the same directory as main.py, because otherwise it will cause errors as main.py relies on it.
 
-Run the following command (This is for Mac software only.  If you are running Window, enter python and don't include the three):
+Run the following command(mac users):
 
 ```bash
 python3 main.py
 ```
 
-The game will display a welcome screen and instructions before beginning.
+The game will display a welcome screen and instructions before beginning (so have fun! and please don't explode the bomb).
 
 ### Playing Countdown
 
-Upon running the main.py file, players will be greeted with instructions explaining how the game works and how to win.
+Upon running the main.py file, you will be greeted with instructions explaining how the game works and how to win.
 
-Before the game begins, the user selects how many players, from one to four, will participate in Countdown. Each player then enters a unique name.
+Before the game begins, it will allow to select how many players, from one to four, will participate in Countdown. Each player then enters a unique name.
 
 Each player starts with:
 
@@ -167,30 +167,23 @@ Players with identical results share the same rank.
 
 After the final standings are displayed, players have the option to play again or exit the game. Players can also exit the game by pressing Ctrl+C.
 
-### Testing
-
-The component selection unit tests can be executed using the following command:
-
-```bash
-python3 -m unittest test_components -v
-```
-
-The expected result is four passing unit tests.
-
-The challenge generation algorithm was also manually tested to verify:
-
-- Generation of the requested number of questions.
-- Increasing difficulty between rounds.
-- Identification of equivalent addition questions.
-- Preservation of distinct subtraction questions.
-- Avoidance of previously used questions when fresh questions are available.
-- Validation of invalid round numbers.
-
-The overall game was also manually tested to verify multiplayer functionality, component selection, scoring, health penalties, round progression, and final standings.
+(Did you have fun?!)
 
 ### Annotated Bibliography
 
-Game code was made from scratch 
+Used google for ideas on how to implement functions and saw a video/read through the online python library's to reinforce learning:
+
+time.monotonic() - https://docs.python.org/3/library/time.html
+We use this to understand how time.monotonic() works and how to measure the amount of time a player takes to answer a question.
+
+random.shuffle() - https://docs.python.org/3/library/random.html
+This was use to understand how random.shuffle() randomizes the order of mathematical questions generated during each round.
+
+unittest - https://docs.python.org/3/library/unittest.html
+We use this to to look more into how unit tests can verify/be used for our component availability, sorting, health requirements, and component dependencies.
+
+F-string fromatting - https://docs.python.org/3/tutorial/inputoutput.html
+This was to mainly reinforce and find a way to format the information displayed throughout the game, including player statistics and response times.
 
 ### Attribution
 
